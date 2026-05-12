@@ -1,0 +1,19 @@
+services:
+  kafka:
+    environment:
+      ALLOW_PLAINTEXT_LISTENER: "no"
+      KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,EXTERNAL:SASL_PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_CFG_SASL_ENABLED_MECHANISMS: "PLAIN"
+      KAFKA_CLIENT_USERS: "lagzero"
+      KAFKA_CLIENT_PASSWORDS: "lagzero-secret"
+      KAFKA_CFG_LISTENER_NAME_EXTERNAL_PLAIN_SASL_JAAS_CONFIG: >-
+        org.apache.kafka.common.security.plain.PlainLoginModule required
+        user_lagzero="lagzero-secret";
+
+  lagzero:
+    environment:
+      LAGZERO_BOOTSTRAP_SERVERS: kafka:9092
+      LAGZERO_KAFKA_SECURITY_PROTOCOL: SASL_PLAINTEXT
+      LAGZERO_KAFKA_SASL_MECHANISM: PLAIN
+      LAGZERO_KAFKA_SASL_USERNAME: lagzero
+      LAGZERO_KAFKA_SASL_PASSWORD: lagzero-secret
