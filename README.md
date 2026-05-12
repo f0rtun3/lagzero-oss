@@ -45,7 +45,7 @@ Instead, it adds Kafka-specific incident intelligence to the stack you already u
 
 LagZero Core focuses on Kafka lag diagnosis, anomaly events, basic correlation, and OpenTelemetry export.
 
-A separate commercial extension adds durable incident lifecycle, timelines, history, delivery management, and enterprise integrations.
+A separate commercial extension adds durable incident lifecycle, timelines, history, delivery management, and enterprise workflow.
 
 | Capability | Core | Commercial extension |
 |---|---:|---:|
@@ -59,6 +59,18 @@ A separate commercial extension adds durable incident lifecycle, timelines, hist
 | Delivery retries and redelivery | ❌ | ✅ |
 | Operator history APIs | ❌ | ✅ |
 | AI-assisted explanations | ❌ | ✅ |
+
+The commercial extension is also the path toward the capabilities that larger teams would most likely require:
+
+- multi-cluster visibility and policy management
+- team and workspace controls
+- RBAC and SSO
+- audit logs
+- retention and governance policies
+- incident routing and alert delivery policies
+- enterprise sink and integration management
+- hosted deployment option
+- SLO and SLA impact reporting
 
 Boundary details: [docs/open-core.md](docs/open-core.md)
 
@@ -191,4 +203,4 @@ docker compose up -d kafka consumer-runner
 
 ## License
 
-Apache 2.0
+[Apache 2.0](LICENSE.md)
